@@ -1,9 +1,7 @@
-// Houseplant complaint: one thirsty text to the owner, written for the judge.
-import { mkdirSync as ensureDir, writeFileSync as putFile } from "node:fs";
+// The Houseplant's Complaint, One Line — writes the complaint to the output dir
+import { mkdirSync, writeFileSync } from "node:fs";
 
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(targetDir, { recursive: true });
 const complaint = "Day 7, no water. I have seen things. Even the cactus is judging you now.";
-const targetDir = "/output";
-
-ensureDir(targetDir, { recursive: true });
-putFile(targetDir + "/entry.txt", complaint, "utf8");
-console.log("complaint written:", complaint);
+writeFileSync(`${targetDir}/entry.txt`, complaint + "\n");
